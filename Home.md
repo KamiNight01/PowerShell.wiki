@@ -92,8 +92,8 @@ $env:HOMEPATH    ---------\Users\student
 ```
 
 
-### INtegers 
-
+### Integers 
+```
 [int]$int = 42
 $int.GetType().name
 Int32
@@ -106,4 +106,55 @@ String
 
 PS C:\windows\system32> [int]0xFF
 25
+```
 
+***
+
+### ARRAY
+
+```
+$array=@()           to create an array    # to check do   ($array.GetType().basetype.name)
+$numbers_arr= 4,5,6
+[array]$blank_array = "" ( need to assign it some value or it wont work so assign empty space )
+
+ $array.count 
+ if ($array.count -eq 0) {write-host "empty like my mind"}
+$array +=69
+
+_____________________|
+$x = "waifu is lifu" |
+$array -is [array]   |
+True                 |
+_____________________|
+
+
+Strings array -
+
+
+polymorphic array -
+$poly_arr = (Get-ComputerInfo),"helpme, i'm trapped" , 6472 
+$poly.arr.count      ( equals 3 cause it's saving each output as only 1 ) 
+$poly.arr
+$poly.arr[1]    to reference an element in a array so i want  to get "i'm trapped,"   
+or
+$poly_arr |Select-Object -Index 2 to find the 3rd value 
+
+________________________________________________________________________________
+$seq_nums= 4..50
+
+PS C:\windows\system32> $seq_nums
+4
+5
+6
+7
+......
+50
+
+$seq_nums[-1]
+50
+____________________________________
+
+
+
+
+_______________________
