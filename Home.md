@@ -104,3 +104,6 @@ $string.GetType().name
 String
 
 
+PS C:\windows\system32> [int]0xFF
+25
+
