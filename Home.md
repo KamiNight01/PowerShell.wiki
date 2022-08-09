@@ -38,7 +38,7 @@ gci -rec C:\WIndows\System32\drivers       #( shortens it )
 ***
 
 ### GET
-
+```
  #display a list of windows firewall rules
  get-newfilewallrules
 
