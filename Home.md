@@ -51,3 +51,29 @@ gci -rec C:\WIndows\System32\drivers       #( shortens it )
   #set alias only sets non-persistant  so you need to set it in profile to have them persist thorught power boot.
 
 ```
+
+
+***
+ ### Declaring a variable 
+```
+<#1. Always use the $, for both declaring and using a variable
+$number = 61742
+2. Spaces do not matter in Powershell
+$number=6142
+3. Variable substitution is the same as in Python
+$number - 1
+4. You can create multiple variables in the same line
+$var1,$var2 = 6555, -1
+#>
+```
+***
+
+
+### Automatics variables 
+```
+
+$_    - current object in current programs 
+
+$args - anything that is undeclared 
+
+$input- 
