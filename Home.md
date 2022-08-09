@@ -72,8 +72,12 @@ $var1,$var2 = 6555, -1
 ### Automatics variables 
 ```
 
-$_    - current object in current programs 
+$_    - current object in current programs  ( older version use $PSITEM)
 
 $args - anything that is undeclared 
 
 $input- 
+
+$PROFILE  - contains the full path of the powershell profile of for the current user 
+$null - it's the null object , aka the void  , can set variables to equal null ( basically a blackhole)
+
