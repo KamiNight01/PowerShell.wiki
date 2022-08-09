@@ -89,7 +89,18 @@ system wide variable- owned an maintained by your OS , loaded upon startup of
 Enviromental ( $HOME) 
 $HOME    ----- C:\Users\student
 $env:HOMEPATH    ---------\Users\student
+```
 
 
+### INtegers 
+
+[int]$int = 42
+$int.GetType().name
+Int32
+
+ 
+ [string]$string = 'baloon'
+$string.GetType().name
+String
 
 
