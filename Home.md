@@ -70,8 +70,9 @@ $var1,$var2 = 6555, -1
 
 
 ### Automatics variables 
-```
 
+```
+automatic variables exist in powershell 
 $_    - current object in current programs  ( older version use $PSITEM)
 
 $args - anything that is undeclared 
@@ -80,4 +81,15 @@ $input-
 
 $PROFILE  - contains the full path of the powershell profile of for the current user 
 $null - it's the null object , aka the void  , can set variables to equal null ( basically a blackhole)
+$true = value equals true 
+$false = value equals false    use to see if something is either true or false 
+
+( Enviromental variables) 
+system wide variable- owned an maintained by your OS , loaded upon startup of 
+Enviromental ( $HOME) 
+$HOME    ----- C:\Users\student
+$env:HOMEPATH    ---------\Users\student
+
+
+
 
