@@ -214,12 +214,64 @@ $null   $null 2,    $null
 $null $null   3,    $null
 cir     $null $null $null 
 -------------------------------
-
-
-
 #>
 
+```
+***
+ ## PIPELINES
+```
+PIPELINES
+
+<#   
+
+get-service when ran does  get-service | out-default
+get-service |format-table *
+get-service | get-member ( shows all method properties of the object) for the get-service all the method and properties 
+Get-Member -InputObject Get-Service ( get-s more object that are more specific to methods you cna use plus -options
+
+Get-Service bfe | Get-Member gets the service and then the member assiciated with it 
+
+(Get-Service bfe).startType     (- get's the start type of the service bfe)
+ automatic
+(Get-Service xblgamesave).stop()    - stops the specified service.
+
+Get-Service |Format-Table name, status
+  
+formats to shows only the services name and status 
+
+Get-ChildItem |Sort-Object -Property extension | Format-Table -GroupBy extension     - groups it by it's different extension like (.txt .dlls .dat cpl )
 
 
+
+
+difference between write-host and write-output
+
+function fruit-host{
+write-host "apple"
+write-host "orange"                     - outputs in the order it was declared 
+write-host "banana"
+}
+
+function fruit-output {
+write-output "apple 
+write-output " orange"              - outputs in alphabetical order since it was fed through an pipeline that sorts it  aplhabetical 
+write-output "banana"
+}
+#>
+
+FORMAT
+
+Get-Command -verb format
+-----------     ----                                               -------    ------                                                                                                                                                                        
+Function        Format-Hex                                         3.1.0.0    Microsoft.PowerShell.Utility                                                                                                                                                  
+Function        Format-Volume                                      2.0.0.0    Storage                                                                                                                                                                       
+Cmdlet          Format-Custom                                      3.1.0.0    Microsoft.PowerShell.Utility                                                                                                                                                  
+Cmdlet          Format-List                                        3.1.0.0    Microsoft.PowerShell.Utility                                                                                                                                                  
+Cmdlet          Format-SecureBootUEFI                              2.0.0.0    SecureBoot                                                                                                                                                                    
+Cmdlet          Format-Table                                       3.1.0.0    Microsoft.PowerShell.Utility                                                                                                                                                  
+Cmdlet          Format-Wide                                        3.1.0.0    Microsoft.PowerShell.Utility                                                                                                                                                  
+
+
+```
 
 _______________________
