@@ -155,6 +155,71 @@ $seq_nums[-1]
 ____________________________________
 
 
+________________________________
+normal /traditional array --> $array - 1.2.3
+ps Interp:
+{1,2,3}
+Human view :
+1,
+2, 
+3
+
+$array[1] = 2
+____________________________________________
+
+ARRAYS 
+Nested/jagged array  --> $nested = @,1,$array,#
+
+Ps Interp:
+{@,!,{1,2,3},#}
+human view:
+@, $null, $null
+!, $null, $null
+1, 2,     3,                           #null is used as void space so if you try to get the value where null is you'll get error
+#, $null, $null
+
+nested[2]=123
+$nested[2][1] = 2
+$nested[2][2] = 3
+$nested[3][1] = $errpr
+
+_________________________________________________________________________
+multi-dimnesional --> $multi = tri, square, $nested, cir
+
+ps interp:
+{tri, square, {@,!,{1,2,3},#},cir
+HUman View :
+tri, $null
+square, 
+
+@        , !,1, #
+             2,
+             3,
+cir
+
+
+multi[2] = @,!,{1,2,3},#
+$multi[2][2] = 1,2,3
+$multi[2][2][1]= 2
+$multi[2][2][2]= 3
+
+$multi [1][2][3] = $error
+
+--------------------------------   actual interpretation 
+HUman View :
+tri,    $null $null $null
+square, $null $null $null 
+@,      !,    1,    #
+$null   $null 2,    $null
+$null $null   3,    $null
+cir     $null $null $null 
+-------------------------------
+
+
+
+#>
+
+
 
 
 _______________________
