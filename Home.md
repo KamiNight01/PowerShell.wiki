@@ -222,8 +222,6 @@ cir     $null $null $null
 ```
 PIPELINES
 
-<#   
-
 get-service when ran does  get-service | out-default
 get-service |format-table *
 get-service | get-member ( shows all method properties of the object) for the get-service all the method and properties 
@@ -235,15 +233,68 @@ Get-Service bfe | Get-Member gets the service and then the member assiciated wit
  automatic
 (Get-Service xblgamesave).stop()    - stops the specified service.
 
-Get-Service |Format-Table name, status
+Get-Service |Format-TablDisplay the start time of the earliest and latest running processes
+
+
+Identify a cmdlet that returns the current date and time then using this cmdlet and Select-object, display only the current day of the week
+
+
+Identify a cmdlet that displays a list of installed hotfixes.
+
+
+Extend the expression to sort the list by install date, and display only the install date and hotfix ID.
+
+
+Extend the expression further, but this time sort by description, include description, hotfix ID, and install Date.e name, status
   
 formats to shows only the services name and status 
+
+
 
 Get-ChildItem |Sort-Object -Property extension | Format-Table -GroupBy extension     - groups it by it's different extension like (.txt .dlls .dat cpl )
 
 
 
+ Get-Service |  Get-Member    - shows you all the -protperty options available for get-service command 
 
+Get-Service | Sort-Object -Property status   - sorts based on the status of the service going from stopped first to them  running
+
+
+
+Get-Service | Sort-Object status, name       ----sorts based on status then on name 
+
+
+
+"1", "7", "10", "8" , "2" , "3" |Sort-Object
+
+ outputs in ascii order 
+
+"1", "7", "10", "8" , "2" , "3" |Sort-Object -Property {[int]$_ }
+
+ outputs in int as it was told to sort in that order
+
+ "1", "7", "10", "8" , "2" , "3" |Sort-Object -Property {get-random}   or  1..100|Sort-Object -Property {get-random}
+
+  sorts randomly 
+
+  __________________\
+
+  Get-Service |Where-Object {$_.status -eq "running" }   gives you only the running services 
+
+  Get-Service | Select-Object -First 10
+
+
+  Get-Process svchost  |  Select-Object -ExpandProperty handles  or ( get-processs svchost).handles   #(gives you jsut the handles without the delimiter at top 
+  Get-Process svchost  |  Select-Object handles -gives you the delimter name so you cant iterate though this.
+
+
+ $myblock = Get-Service |Format-Table name, status     - command substitution 
+                                                        so that $myblock can be used to run the command specified 
+```
+
+
+__________________________________________________________________________________________________________________________________________
+```
 difference between write-host and write-output
 
 function fruit-host{
@@ -257,7 +308,6 @@ write-output "apple
 write-output " orange"              - outputs in alphabetical order since it was fed through an pipeline that sorts it  aplhabetical 
 write-output "banana"
 }
-#>
 
 FORMAT
 
