@@ -449,7 +449,14 @@ $ghosts = 'inky','blinky', 'pinky', 'clyde'
 
 ***
 
-
-
-
+## WHERE
+WHERE OBJECT:
+```
+ #displays only tyhe servies with th estatus running 
+ Get-Service |Where-Object{$_.status -eq 'running' }
+ #shows txt fles with size greater than 100
+ Get-ChildItem *.txt |Where-Object {$_.length -gt 100} 
+ # displays all processin whise company names begin with micro 
+ Get-Process |Where-Object {$_.Commpany -like 'micro*'} | Format-Table name, description, company
+ ```
 _____________________________________________________________________________________________________________________________________________
