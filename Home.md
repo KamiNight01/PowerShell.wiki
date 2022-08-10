@@ -220,8 +220,6 @@ cir     $null $null $null
 ***
  ## PIPELINES
 ```
-PIPELINES
-
 get-service when ran does  get-service | out-default
 get-service |format-table *
 get-service | get-member ( shows all method properties of the object) for the get-service all the method and properties 
@@ -233,19 +231,7 @@ Get-Service bfe | Get-Member gets the service and then the member assiciated wit
  automatic
 (Get-Service xblgamesave).stop()    - stops the specified service.
 
-Get-Service |Format-TablDisplay the start time of the earliest and latest running processes
-
-
-Identify a cmdlet that returns the current date and time then using this cmdlet and Select-object, display only the current day of the week
-
-
-Identify a cmdlet that displays a list of installed hotfixes.
-
-
-Extend the expression to sort the list by install date, and display only the install date and hotfix ID.
-
-
-Extend the expression further, but this time sort by description, include description, hotfix ID, and install Date.e name, status
+Get-Service |Format-Table name, status
   
 formats to shows only the services name and status 
 
@@ -288,13 +274,22 @@ Get-Service | Sort-Object status, name       ----sorts based on status then on n
   Get-Process svchost  |  Select-Object handles -gives you the delimter name so you cant iterate though this.
 
 
- $myblock = Get-Service |Format-Table name, status     - command substitution 
-                                                        so that $myblock can be used to run the command specified 
-```
 
 
-__________________________________________________________________________________________________________________________________________
-```
+  Get-Process |Sort-Object | Select-Object -last 10 |Format-Table processname , starttime
+   gives you the  10 longest running process
+
+   Get-Process | Where-Object processname -ne "Idle" 
+    |Sort-Object starttime | Select-Object -last 10 |Format-Table processname , starttime
+
+
+
+
+    1, 12, 12, 1, 2, 12, 12, 14, 4, 6, 7, 8, 9 ,12 |Sort-Object |Get-Unique  
+    unique command needs to be sorted first before it can be checked for unique variables 
+
+  _____________________________
+
 difference between write-host and write-output
 
 function fruit-host{
@@ -309,6 +304,13 @@ write-output " orange"              - outputs in alphabetical order since it was
 write-output "banana"
 }
 
+```
+
+
+__________________________________________________________________________________________________________________________________________
+```
+
+
 FORMAT
 
 Get-Command -verb format
@@ -320,6 +322,29 @@ Cmdlet          Format-List                                        3.1.0.0    Mi
 Cmdlet          Format-SecureBootUEFI                              2.0.0.0    SecureBoot                                                                                                                                                                    
 Cmdlet          Format-Table                                       3.1.0.0    Microsoft.PowerShell.Utility                                                                                                                                                  
 Cmdlet          Format-Wide                                        3.1.0.0    Microsoft.PowerShell.Utility                                                                                                                                                  
+
+ MEASURE     - anything that has a countable property 
+ Get-ChildItem |Measure-Object length
+
+
+ Get-ChildItem |Measure-Object length -average -Maximum -Minimum -Sum 
+
+
+Count    : 4327
+Average  : 425389.918881442
+Sum      : 1840662179
+Maximum  : 144534560
+Minimum  : 33
+Property : length
+
+
+'what is the answer to life, the universe, and everything?' > test.txt
+$before = Get-childitem
+'42' > test.txt
+$after = Get-childitem 
+
+ compare-object $before $after -property length, name
+
 
 
 ```
