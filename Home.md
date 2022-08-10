@@ -349,4 +349,107 @@ $after = Get-childitem
 
 ```
 
-_______________________
+***
+
+
+### OBJECT 
+```
+
+ something that have attribs and behaviors 
+
+
+ ## create new object ising new object
+ $mycar = New-Object object 
+ ## adding properties using add-member
+ add-member -MemberType NoteProperty -Name color -Value "blue-Gray Green Purplish thing" -InputObject $mycar
+ 
+ ##adding using shortened parameters 
+ Add-Member -MemberType NoteProperty -Name make  -Value "Toyoda Forvolet" -InputObject $mycar
+ ##adding using positional parameters
+ Add-Member -InputObject $mycar NoteProperty Model "Model Cherokee Sport Roadster X sport maxinus"
+ ##adding through the pipeline
+ $mycar | Add-Member NoteProperty Cab "big", "very big like a obese american"
+ Add-Member -MemberType ScriptMethod -Name Read -Value {"I'm not entirely sure  this book is rated X"} -InputObject $mycar
+ Add-Member -MemberType ScriptMethod -name Cook -Value {"hope the oil is human-friendly in this deep fryer"} -InputObject $mycar
+ Add-Member -MemberType ScriptMethod -Name Drive -Value { "i dont know i havent mastered it yet"} -InputObject $mycar
+ Add-Member -MemberType ScriptMethod -Name Script -Value {"give me all the binary i love treading over it"} -InputObject $mycar
+
+```
+
+
+***
+
+
+ 
+```
+ ## create new object ising new object
+ $mycar = New-Object object 
+ ## adding properties using add-member
+ add-member -MemberType NoteProperty -Name color -Value "blue-Gray Green Purplish thing" -InputObject $mycar
+ 
+ ##adding using shortened parameters 
+ Add-Member -MemberType NoteProperty -Name make  -Value "Toyoda Forvolet" -InputObject $mycar
+ ##adding using positional parameters
+ Add-Member -InputObject $mycar NoteProperty Model "Model Cherokee Sport Roadster X sport maxinus"
+ ##adding through the pipeline
+ $mycar | Add-Member NoteProperty Cab "big" "very big like a obese american"
+ Add-Member -MemberType ScriptMethod -Name Read -Value {"I'm not entirely sure  this book is rated X"} -InputObject $mycar
+ Add-Member -MemberType ScriptMethod -name Cook -Value {"hope the oil is human-friendly in this deep fryer"} -InputObject $mycar
+ Add-Member -MemberType ScriptMethod -Name Drive -Value { "i dont know i havent mastered it yet"} -InputObject $mycar
+ Add-Member -MemberType ScriptMethod -Name Script -Value {"give me all the binary i love treading over it"} -InputObject $mycar
+```
+
+***
+### comparision Operator 
+
+```
+CONDITIONALS
+ ______________________
+"abc" -eq "abc" , "def" (always compare to the LEFT)
+"abc", "def" -ne "abc" (returns "def")
+7, 8, 9 -gt 8 (returns 9)
+7, 8, 8 -lt 9 (returns 7, 8)
+5, 6, 7 -ge 6 (returns 5, 6)
+5, 6, 7 -le 6 (returns 5, 6)
+"Inky" -like "*" (returns true)
+
+______________________________________
+
+
+ LIKE
+ ____________
+ "inky" -like "*"   ( will be true )
+ "blinky" -like "Bl?nky"    - true ( since ? means any one character)
+ "pinky -like "[L-Q]inky"   pinky like any charcter between l-q so it will be true 
+ "clyde" - like "[ABC]lyde"   - clyde like anything that's [abc] lyde so true 
+
+NOTLIKE 
+"inky" -notlike "*"   -false since it's equal to anything 
+"Blinky" -notlike "blin?ky"    -true 
+"pinky" -notlike "[A-F]inky" so= since it doesnt fall on the the  range it's true that's it's not like 
+"clyde" -not like "[DEF]lyde"     true 
+
+
+MATCH
+$text = "Your account username is ACE4495"
+$pattern = '([A-F]{3})(\d{4})'    #true 
+$text -match $pattern
+
+CONTAINS
+
+$ghosts = 'inky','blinky', 'pinky', 'clyde'
+$ghosts - contains 'pinky'       #true
+
+IN
+$ghosts = 'inky','blinky', 'pinky', 'clyde'
+'pinky' -in $ghosts
+
+```
+
+
+***
+
+
+
+
+_____________________________________________________________________________________________________________________________________________
