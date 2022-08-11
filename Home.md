@@ -459,4 +459,61 @@ WHERE OBJECT:
  # displays all processin whise company names begin with micro 
  Get-Process |Where-Object {$_.Commpany -like 'micro*'} | Format-Table name, description, company
  ```
-_____________________________________________________________________________________________________________________________________________
+___________________________________________________________________________________________________________
+
+***
+
+
+ ###PARAMETER 
+----------
+
+```
+ to declare/ create a function that contains default values, heres the syntax: 
+
+ function <function name> { 
+ param(
+    $Parameter1='<Default value>',$Parameter2='<Default Value>'
+
+here's a function whose parameters contains default values: 
+function Default-params {
+    param(
+        $Parameter1='90',$Parameter2='65535'
+        )
+            "the parameters passed are $Parameter1 and $parameter2"
+}
+    
+
+
+
+MANDOTORY PARAMETERS:
+---------------------
+
+
+([string]::Isnullorwhitespace($param)     --------------- very imporant 
+
+
+
+
+
+
+
+
+
+advanced functions 
+ to declare.create a function that contains a mandatory parameter, heres the syntaxL 
+
+ function help-Params { 
+ param(
+ [Parameter(Mandatory=$true, helpmessage= " type in a number")]
+ [int]$param
+    )
+    "the Argument is `"$param`" was mandatory for the parameter"
+
+    }
+
+```
+
+
+
+
+_________________________________________________________________________________________________________________
