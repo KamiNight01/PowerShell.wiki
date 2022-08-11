@@ -464,6 +464,40 @@ ________________________________________________________________________________
 ***
 
 
+
+____________----__-_--_-___-------------_____-_-___---____----_______---------------------______----
+### FUNCTIONS 
+```
+
+ function <function name> { <function code goes here }
+  function Hello-world {"hello word"}
+
+
+ when a function is delcared, it only exists for the individual powershell session.script 
+ so tghet are stired withing 'function' os drive, - since they are in a ps drive, we can list what functions can do 
+
+ 
+ Get-Content function:Hello- World
+  to declare a function witrh an parameter  to pass, heres the syntax 
+  fuction <function name> ($paramter) { function code gaes here }
+
+
+
+  function basic-param(value) {
+        if (value) {
+
+               write host "the paramtert is $value" - foregroundcolor green -nonewline
+            }
+            else {
+                write-host " there is no paramter being passed" - foregroundcolor Red 
+            }
+         }
+
+```
+
+______________________________________________
+
+
  ###PARAMETER 
 ----------
 
@@ -495,11 +529,7 @@ MANDOTORY PARAMETERS:
 
 
 
-
-
-
-
-advanced functions 
+### advanced functions 
  to declare.create a function that contains a mandatory parameter, heres the syntaxL 
 
  function help-Params { 
